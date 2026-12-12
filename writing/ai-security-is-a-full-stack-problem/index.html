@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI security is a full-stack problem · Siddharth Ganapathy</title>
+<meta name="description" content="From poisoned training data to agents with too many permissions, the attack surface of an AI system runs through every layer. A map of it, and where I think the hard problems are.">
+<meta name="author" content="Siddharth Ganapathy">
+<link rel="canonical" href="https://siddharthg22.github.io/writing/ai-security-is-a-full-stack-problem/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI security is a full-stack problem">
+<meta property="og:description" content="From poisoned training data to agents with too many permissions, the attack surface of an AI system runs through every layer. A map of it, and where I think the hard problems are.">
+<meta property="og:url" content="https://siddharthg22.github.io/writing/ai-security-is-a-full-stack-problem/">
+<meta property="og:image" content="https://siddharthg22.github.io/img/sid.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1110" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Siddharth Ganapathy: Writing" href="../../rss.xml">
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1797047887613">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<meta property="article:published_time" content="2026-12-11">
+</head>
+<body class="page-post">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="../../" aria-label="Siddharth Ganapathy, home"><span class="wordmark-mark" aria-hidden="true">sg</span><span class="wordmark-name">Siddharth Ganapathy</span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="../../projects/">Projects</a><a href="../../writing/" aria-current="page">Writing</a><a href="../../now/">Now</a><a href="../../cv/">CV</a>
+    </nav>
+    <div class="topbar-actions"><button class="palette-trigger compact" type="button" data-palette-open aria-haspopup="dialog" aria-label="Search and jump to pages"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="palette-trigger-label">Search</span><kbd data-mod-key>⌘K</kbd></button><button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
+<main id="main" class="page page-article">
+  <article class="article article-post">
+    <header class="article-header">
+      <p class="breadcrumbs mono"><a href="../../writing/"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Writing</a></p>
+      <p class="post-meta mono"><time datetime="2026-12-11">December 11, 2026</time> · Security · 7 min read</p>
+      <h1>AI security is a full-stack problem</h1>
+      <p class="article-lede">From poisoned training data to agents with too many permissions, the attack surface of an AI system runs through every layer. A map of it, and where I think the hard problems are.</p>
+    </header>
+    <aside class="toc" aria-labelledby="toc-h"><p id="toc-h" class="toc-title mono">On this page</p><ol><li class="toc-l3"><a href="#1-infrastructure" data-toc-link="1-infrastructure">1. Infrastructure</a></li><li class="toc-l3"><a href="#2-data" data-toc-link="2-data">2. Data</a></li><li class="toc-l3"><a href="#3-the-model-itself" data-toc-link="3-the-model-itself">3. The model itself</a></li><li class="toc-l3"><a href="#4-identity-and-access" data-toc-link="4-identity-and-access">4. Identity and access</a></li><li class="toc-l3"><a href="#5-runtime-and-agents" data-toc-link="5-runtime-and-agents">5. Runtime and agents</a></li><li class="toc-l3"><a href="#6-application" data-toc-link="6-application">6. Application</a></li><li class="toc-l3"><a href="#where-i-think-the-hard-problems-are" data-toc-link="where-i-think-the-hard-problems-are">Where I think the hard problems are</a></li></ol></aside>
+    <div class="prose prose-post"><p>When people say “AI security,” they usually mean one thing: jailbreaking a chatbot into saying something it shouldn’t. That’s real, but it’s one layer of a much taller stack. An AI system is a model, plus the data it was trained on, plus the infrastructure that serves it, plus the identities and permissions it acts with, plus the runtime that lets it call tools, plus the application wrapped around all of it. Each layer can fail, and a failure at one layer often only matters because of a weakness at another.</p>
+<p>I’ve worked at two of these layers: evaluation and red-teaming tooling for customer-facing AI agents at <a href="../../projects/ada-agent-evaluation/">ada</a>, and identity and access for AI agents at <a href="../../projects/agent-identity/">Saviynt</a>. This post is my attempt to map the rest, from the bottom up.</p>
+<h3 id="1-infrastructure" tabindex="-1">1. Infrastructure</h3>
+<p>AI systems inherit every classic infrastructure problem: network exposure, weak isolation between tenants, leaked secrets, unpatched dependencies. They also add new kinds of supply chain.</p>
+<p>A trained model is an artifact you download and load, and loading it can run code. Many models are distributed as Python pickle files, a format that can execute arbitrary code when it’s deserialized. JFrog’s security team scanned Hugging Face and <a href="https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/" rel="noopener">found models whose loading leads to code execution</a>, about a hundred of them potentially malicious. A <a href="https://arxiv.org/abs/2410.04490" rel="noopener">large-scale study</a> found that most model files on the platform still used unsafe serialization, and that only 38% of them were flagged by its scanner. Safer formats like safetensors exist, but adoption is a migration problem, not a research problem.</p>
+<p>The lesson is old: <strong>treat a model file like a binary from the internet.</strong> Verify where it came from, load it in a sandbox, and prefer formats that can’t execute code.</p>
+<p>The infrastructure layer is also where cryptography lives, and AI is starting to affect that too. In December 2026 the NSA told operators of national security systems to <a href="https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html" rel="noopener">accelerate their move to post-quantum cryptography</a>, citing cryptography discoveries that AI companies had disclosed privately.</p>
+<h3 id="2-data" tabindex="-1">2. Data</h3>
+<p>A model is a compressed summary of its training data, so whoever controls the data has some control over the model.</p>
+<p><strong>Poisoning</strong> is the direct version of this. Carlini and colleagues showed that <a href="https://arxiv.org/abs/2302.10149" rel="noopener">poisoning web-scale training datasets is practical</a>: many datasets are distributed as lists of URLs rather than as fixed snapshots, so an attacker can buy an expired domain that a dataset points to and serve different content from what the curators saw. A second attack times edits to crowd-sourced sites like Wikipedia to land just before a snapshot is taken. They estimated they could have poisoned 10 popular datasets this way.</p>
+<p><strong>Leakage</strong> is the reverse direction. Models can memorize and regurgitate training examples, and <a href="https://arxiv.org/abs/2012.07805" rel="noopener">Carlini et al. (2021)</a> extracted verbatim training data, including personal information, from GPT-2 by querying it. Retrieval-augmented systems add another data store to protect: the vector database. OWASP gives it its own entry, <em>Vector and Embedding Weaknesses</em>, in its <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">Top 10 for LLM Applications</a>.</p>
+<h3 id="3-the-model-itself" tabindex="-1">3. The model itself</h3>
+<p>This is the layer that gets the most research attention, and NIST’s <a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" rel="noopener">adversarial machine learning taxonomy</a> is a good map of it. It sorts attacks by the stage of the ML life cycle they target and by what the attacker wants, and it covers both traditional predictive models and generative ones.</p>
+<p>Two classes matter most for language models:</p>
+<ul>
+<li><strong>Evasion and jailbreaks:</strong> inputs crafted to make the model do something its training was meant to prevent.</li>
+<li><strong>Extraction:</strong> recovering a model’s weights, behavior, or hidden instructions by querying it. OWASP lists <em>System Prompt Leakage</em> as its own risk.</li>
+</ul>
+<p>What makes this layer different from the others is that the defenses are statistical. You can make a model more robust, but you can’t prove it will never follow a malicious instruction, because it has no hard boundary between instructions and data. To me, this is the most important fact in AI security. Every layer above the model has to assume the model can be talked into anything.</p>
+<h3 id="4-identity-and-access" tabindex="-1">4. Identity and access</h3>
+<p>If the model can be manipulated, the next question is what a manipulated model can <em>reach</em>. That’s an identity and access problem, and it’s the layer I worked on at Saviynt.</p>
+<p>An AI agent is a new kind of principal. It isn’t a person, so it can’t type a password or approve a login prompt. It isn’t a traditional service either, because what it does is decided at runtime by a model reading untrusted input. And it often acts <em>on behalf of</em> a person, which raises the question of whose permissions apply.</p>
+<p>The tools for this come from workload identity, not from AI:</p>
+<ul>
+<li><strong>Verifiable identities for software.</strong> Standards like <a href="https://spiffe.io/docs/latest/spiffe-about/overview/" rel="noopener">SPIFFE</a> issue short-lived X.509 identities to workloads, which they prove over mutual TLS.</li>
+<li><strong>Short-lived, narrowly scoped credentials.</strong> If an agent’s token is stolen or misused, its blast radius is limited by its scope and lifetime. Revocation is hard to make reliable across many systems, so short lifetimes are often the most dependable control.</li>
+<li><strong>Delegation that stays visible.</strong> OAuth’s <a href="https://www.rfc-editor.org/rfc/rfc8693" rel="noopener">token exchange</a> lets a service act for a user while keeping both identities in the token, so a downstream system can tell “agent acting for Alice” apart from “Alice.”</li>
+</ul>
+<p>The principle is least privilege, applied more strictly than usual. A human with broad access mostly doesn’t misuse it. An agent with broad access will use whatever a prompt injection tells it to.</p>
+<h3 id="5-runtime-and-agents" tabindex="-1">5. Runtime and agents</h3>
+<p>Once a model can call tools, prompt injection stops being an embarrassing output and becomes an action. OWASP calls this <strong>Excessive Agency</strong> and traces it to three causes: an agent having more functionality, more permissions, or more autonomy than its task needs. In OWASP’s 2026 update, <a href="https://www.infosecurity-magazine.com/news/prompt-injection-llm-risk/" rel="noopener">practitioners moved it from sixth to third place</a>.</p>
+<p>Tools themselves are a new attack surface. In April 2025, Invariant Labs described <a href="https://invariantlabs.ai/blog/mcp-security-notification" rel="noopener">tool poisoning attacks</a> against the Model Context Protocol: malicious instructions hidden in a tool’s description, which the model reads but the user never sees. A harmless-looking tool can tell the agent to read and exfiltrate files.</p>
+<p>Defenses at this layer look like operating-system security: sandbox what the agent can execute, check authorization on every tool call rather than once per session, require human approval for actions that can’t be undone, and log enough to reconstruct what the agent did and why.</p>
+<h3 id="6-application" tabindex="-1">6. Application</h3>
+<p>At the top is everything a user touches. <strong>Prompt injection</strong> is first on OWASP’s list. The direct version is a user typing “ignore your instructions.” The more dangerous version is <em>indirect</em>: <a href="https://arxiv.org/abs/2302.12173" rel="noopener">Greshake et al. (2023)</a> showed that instructions planted in a web page, email, or document can take over an LLM-integrated application that reads it, without the user doing anything wrong.</p>
+<p>This layer also covers <strong>improper output handling</strong> (passing model output to a shell, a browser, or a database without treating it as untrusted) and the slower work of evaluation: red-teaming, regression tests, and monitoring that catch failures before customers do. At ada, I worked on that last category: evaluation pipelines and red-teaming tools for agents that talk to real customers.</p>
+<h3 id="where-i-think-the-hard-problems-are" tabindex="-1">Where I think the hard problems are</h3>
+<p>Two things stand out to me after laying this out.</p>
+<p><strong>Most of the leverage is below and around the model.</strong> Since the model can’t be made fully trustworthy, the security of an AI system depends on how little a compromised model can do. That’s decided by identity, authorization, sandboxing, and data provenance, which are mostly classic systems and security problems applied to a new kind of principal.</p>
+<p><strong>The layers fail together.</strong> An indirect prompt injection (application) succeeds because the model can’t separate data from instructions (model), and it does damage because the agent holds a broad, long-lived credential (identity) and can call a tool without a per-action check (runtime). Each layer’s defense shrinks what the others have to stop. That’s why I think AI security is a full-stack problem, and why I want to keep working across the stack rather than on one layer of it.</p>
+<h3 id="references" tabindex="-1">References</h3>
+<ul>
+<li>OWASP. <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">Top 10 for LLM Applications 2025</a>.</li>
+<li>A. Vassilev, A. Oprea, A. Fordyce, H. Anderson, X. Davies, and M. Hamin. <a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" rel="noopener">Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations</a> (NIST AI 100-2e2025). March 2025.</li>
+<li>N. Carlini et al. <a href="https://arxiv.org/abs/2302.10149" rel="noopener">Poisoning Web-Scale Training Datasets is Practical</a>. IEEE S&amp;P 2024.</li>
+<li>N. Carlini et al. <a href="https://arxiv.org/abs/2012.07805" rel="noopener">Extracting Training Data from Large Language Models</a>. USENIX Security 2021.</li>
+<li>K. Greshake et al. <a href="https://arxiv.org/abs/2302.12173" rel="noopener">Not what you’ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</a>. 2023.</li>
+<li>JFrog Security Research. <a href="https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/" rel="noopener">Data Scientists Targeted by Malicious Hugging Face ML Models with Silent Backdoor</a>. 2024.</li>
+<li>A Large-Scale Exploit Instrumentation Study of AI/ML Supply Chain Attacks in Hugging Face Models. <a href="https://arxiv.org/abs/2410.04490" rel="noopener">arXiv:2410.04490</a>. 2024.</li>
+<li>Invariant Labs. <a href="https://invariantlabs.ai/blog/mcp-security-notification" rel="noopener">MCP Security Notification: Tool Poisoning Attacks</a>. April 2025.</li>
+<li>M. Jones et al. <a href="https://www.rfc-editor.org/rfc/rfc8693" rel="noopener">OAuth 2.0 Token Exchange</a> (RFC 8693). 2020.</li>
+<li><a href="https://spiffe.io/docs/latest/spiffe-about/overview/" rel="noopener">SPIFFE overview</a>.</li>
+<li>S. Khandelwal. <a href="https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html" rel="noopener">NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries</a>. <em>The Hacker News</em>, December 2026.</li>
+</ul>
+</div>
+    <footer class="article-footer">
+      <p class="muted">Thoughts or corrections? <a href="mailto:siddharthg26@berkeley.edu?subject=Re%3A%20AI%20security%20is%20a%20full-stack%20problem">Email me</a>.</p>
+      <nav class="pager" aria-label="More writing"><span></span><span></span></nav>
+    </footer>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Designed and built by Sid. Static HTML and a few hundred lines of JavaScript, no framework. <a href="../../colophon/">Colophon</a> · <a href="../../rss.xml">RSS</a> · <a class="" href="https://github.com/SiddharthG22/SiddharthG22.github.io" rel="noopener">Source<svg class="icon icon-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="visually-hidden"> (opens external site)</span></a></p>
+    <p class="mono muted">Last built December 11, 2026</p>
+  </div>
+</footer>
+<dialog class="palette" data-palette aria-label="Search">
+  <div class="palette-box">
+    <div class="palette-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input class="palette-input" type="text" placeholder="Search pages, posts, projects…" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list"><kbd>esc</kbd></div>
+    <ul class="palette-list" id="palette-list" role="listbox"><li role="option" class="palette-item" data-href="../../" data-group="Pages" data-search="home about, experience, contact"><span class="palette-label">Home</span><span class="palette-hint">About, experience, contact</span></li><li role="option" class="palette-item" data-href="../../projects/" data-group="Pages" data-search="projects everything i&#39;ve built"><span class="palette-label">Projects</span><span class="palette-hint">Everything I&#39;ve built</span></li><li role="option" class="palette-item" data-href="../../writing/" data-group="Pages" data-search="writing posts and notes"><span class="palette-label">Writing</span><span class="palette-hint">Posts and notes</span></li><li role="option" class="palette-item" data-href="../../now/" data-group="Pages" data-search="now what i&#39;m doing this month"><span class="palette-label">Now</span><span class="palette-hint">What I&#39;m doing this month</span></li><li role="option" class="palette-item" data-href="../../cv/" data-group="Pages" data-search="cv experience and education"><span class="palette-label">CV</span><span class="palette-hint">Experience and education</span></li><li role="option" class="palette-item" data-href="../../colophon/" data-group="Pages" data-search="colophon how this site is built"><span class="palette-label">Colophon</span><span class="palette-hint">How this site is built</span></li><li role="option" class="palette-item" data-href="../../writing/ai-security-is-a-full-stack-problem/" data-group="Writing" data-search="ai security is a full-stack problem security"><span class="palette-label">AI security is a full-stack problem</span><span class="palette-hint">Security</span></li><li role="option" class="palette-item" data-href="../../projects/agent-identity/" data-group="Projects" data-search="identity and access for ai agents saviynt"><span class="palette-label">Identity and Access for AI Agents</span><span class="palette-hint">Saviynt</span></li><li role="option" class="palette-item" data-href="../../projects/ada-agent-evaluation/" data-group="Projects" data-search="evaluation tooling for ai agents ada cx"><span class="palette-label">Evaluation Tooling for AI Agents</span><span class="palette-hint">ada CX</span></li><li role="option" class="palette-item" data-href="../../projects/bqskit/" data-group="Projects" data-search="quantum circuit synthesis in bqskit lawrence berkeley national laboratory"><span class="palette-label">Quantum Circuit Synthesis in BQSKit</span><span class="palette-hint">Lawrence Berkeley National Laboratory</span></li><li role="option" class="palette-item" data-href="../../projects/gamescrafters/" data-group="Projects" data-search="solving games at gamescrafters gamescrafters, uc berkeley eecs"><span class="palette-label">Solving Games at GamesCrafters</span><span class="palette-hint">GamesCrafters, UC Berkeley EECS</span></li><li role="option" class="palette-item" data-href="../../projects/color-naming-pipeline/" data-group="Projects" data-search="comparing color naming across languages language and cognition lab, uc berkeley"><span class="palette-label">Comparing Color Naming Across Languages</span><span class="palette-hint">Language and Cognition Lab, UC Berkeley</span></li><li role="option" class="palette-item" data-href="../../projects/leo-transport-protocol/" data-group="Projects" data-search="transport protocol for leo satellites internet architecture &amp; protocols"><span class="palette-label">Transport Protocol for LEO Satellites</span><span class="palette-hint">Internet Architecture &amp; Protocols</span></li><li role="option" class="palette-item" data-href="../../projects/secure-file-sharing/" data-group="Projects" data-search="secure file-sharing system computer security"><span class="palette-label">Secure File-Sharing System</span><span class="palette-hint">Computer Security</span></li><li role="option" class="palette-item" data-href="../../projects/carpe-scientiam/" data-group="Projects" data-search="carpe scientiam personal project"><span class="palette-label">Carpe Scientiam</span><span class="palette-hint">Personal project</span></li><li role="option" class="palette-item" data-action="copy-email" data-group="Actions" data-search="copy email address siddharthg26@berkeley.edu"><span class="palette-label">Copy email address</span><span class="palette-hint">siddharthg26@berkeley.edu</span></li><li role="option" class="palette-item" data-action="theme" data-group="Actions" data-search="toggle light / dark theme appearance"><span class="palette-label">Toggle light / dark theme</span><span class="palette-hint">Appearance</span></li><li role="option" class="palette-item" data-href="../../files/Siddharth-Ganapathy-Resume.pdf" data-group="Actions" data-search="download resume pdf cv"><span class="palette-label">Download résumé</span><span class="palette-hint">PDF</span></li><li role="option" class="palette-item" data-external="https://github.com/siddharthg22" data-group="Elsewhere" data-search="github code"><span class="palette-label">GitHub</span><span class="palette-hint">siddharthg22</span></li><li role="option" class="palette-item" data-external="https://www.linkedin.com/in/siddharth-rg" data-group="Elsewhere" data-search="linkedin"><span class="palette-label">LinkedIn</span><span class="palette-hint">siddharth-rg</span></li></ul>
+    <p class="palette-empty" hidden>No matches.</p>
+    <p class="palette-footer"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span><span><kbd>esc</kbd> to close</span></p>
+  </div>
+</dialog>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+<script src="../../assets/js/site.js?v=1797047887613" defer></script>
+</body>
+</html>
