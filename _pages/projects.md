@@ -2,19 +2,21 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: Some Cool Personal Projects
+description: Research, engineering, and course projects
 nav: true
 nav_order: 3
-display_categories: [Personal, Academic]
+display_categories: ["Research & Engineering", "Course Projects", "Personal"]
 horizontal: false
 ---
 
 <!-- pages/projects.md -->
+<p>I've worked at several layers of computing, from quantum compilers and game solvers to network protocols and identity for AI agents. Lately I've been focusing on systems and security. Course projects are listed separately from research and internship work.</p>
+
 <div class="projects">
 {% if site.enable_project_categories and page.display_categories %}
   <!-- Display categorized projects -->
   {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
+  <a id="{{ category | slugify }}" href=".#{{ category | slugify }}">
     <h2 class="category">{{ category }}</h2>
   </a>
   {% assign categorized_projects = site.projects | where: "category", category %}
