@@ -465,14 +465,15 @@ export function nowPage(ctx) {
   </header>
   <div class="prose">
     <h2>Studying</h2>
-    <p>I'm in my final year at UC Berkeley, finishing degrees in Computer Science and Linguistics. I graduate in May 2027.</p>
+    <p>I'm in my final year at UC Berkeley, wrapping up my degrees in Computer Science and Linguistics. I graduate in May 2027, and am seeking full-time entry-level opportunities.</p>
     <h2>Building</h2>
     <ul>
-      <li><a href="/projects/leo-transport-protocol/">A reliable transport protocol for LEO satellite links</a>, for Internet Architecture &amp; Protocols. I'm evaluating it in ns-3 across randomized satellite handovers.</li>
-      <li>A real-time multiplayer service at <a href="/projects/gamescrafters/">GamesCrafters</a>: server-side move validation, synchronized game state, turns, and reconnects.</li>
+      <li></li>
     </ul>
     <h2>Researching</h2>
-    <p>I'm an undergraduate research assistant in Berkeley's <a href="https://terry-regier.github.io/lclab/research.html" rel="noopener">Language and Cognition Lab</a>, which studies how languages divide up meaning, and why. I <a href="/projects/color-naming-pipeline/">built a pipeline to compare color-naming data across languages</a>.</p>
+    <ul>
+      <li></li>
+    </ul>
     <h2>Recently finished</h2>
     <p>A summer as a software engineer intern at Saviynt, working on <a href="/projects/agent-identity/">identity and access for AI agents</a>.</p>
     <h2>Writing</h2>
