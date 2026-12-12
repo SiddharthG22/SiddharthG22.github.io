@@ -4,7 +4,7 @@ title: Projects
 permalink: /projects/
 description: Research, engineering, and course projects
 nav: true
-nav_order: 3
+nav_order: 1
 display_categories: ["Research & Engineering", "Course Projects", "Personal"]
 horizontal: false
 ---

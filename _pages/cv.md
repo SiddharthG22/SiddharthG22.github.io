@@ -1,9 +1,9 @@
 ---
 layout: cv
 permalink: /cv/
-title: Resume
+title: CV
 nav: true
-nav_order: 5
+nav_order: 3
 cv_pdf: Resume.pdf # you can also use external links here
 description:
 toc:
