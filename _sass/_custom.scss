@@ -186,3 +186,101 @@ button:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+// Writing index, topic filter, and post metadata
+.writing-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 2rem;
+  font-family: $font-sans;
+
+  a {
+    font-size: 0.85rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    color: var(--global-text-color-light);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--global-theme-color);
+      border-color: var(--global-theme-color);
+    }
+
+    &[aria-current="page"] {
+      color: var(--global-bg-color);
+      background: var(--global-theme-color);
+      border-color: var(--global-theme-color);
+    }
+  }
+}
+
+.writing-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.writing-item {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--global-divider-color);
+
+  &:last-child {
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+}
+
+.writing-title {
+  font-family: $font-sans;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0.2rem 0 0.35rem;
+
+  a {
+    color: var(--global-text-color);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+}
+
+.writing-description {
+  font-family: $font-serif;
+  color: var(--global-text-color-light);
+  margin: 0;
+}
+
+.writing-meta {
+  font-family: $font-sans;
+  font-size: 0.82rem;
+  color: var(--global-text-color-light);
+  margin: 0;
+
+  span {
+    margin: 0 0.3rem;
+  }
+
+  a {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+}
+
+.post-header .writing-meta {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.post .post-description {
+  font-family: $font-serif;
+  color: var(--global-text-color-light);
+  font-size: 1.05rem;
+}
+
+.keep-reading {
+  margin-top: 3rem;
+}
