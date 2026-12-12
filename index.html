@@ -20,7 +20,7 @@
 <link rel="alternate" type="application/rss+xml" title="Siddharth Ganapathy: Writing" href="./rss.xml">
 <link rel="preload" href="./assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="./assets/css/site.css?v=1797050533446">
+<link rel="stylesheet" href="./assets/css/site.css?v=1797051428751">
 
 </head>
 <body class="page-home">
@@ -71,17 +71,17 @@
       <span class="ai-layer-num mono">L6</span>
       <h3 class="ai-layer-name">Application</h3>
     </div>
-    <dl class="ai-layer-body"><div><dt class="mono">Risks</dt><dd>Direct and indirect prompt injection, unsafe handling of model output, system prompt leakage.</dd></div><div><dt class="mono">Defenses</dt><dd>Treat model output as untrusted, red-team continuously, evaluate before every release.</dd></div></dl>
+    <dl class="ai-layer-body"><div><dt class="mono">Risks</dt><dd>Prompt injection, unsafe handling of model output, prompt leakage</dd></div><div><dt class="mono">Defenses</dt><dd>Treat model output as untrusted, red-team continuously, evaluate before every release</dd></div></dl>
   </li><li class="ai-layer">
     <div class="ai-layer-head">
       <span class="ai-layer-num mono">L5</span>
-      <h3 class="ai-layer-name">Runtime &amp; agents</h3>
+      <h3 class="ai-layer-name">Runtime</h3>
     </div>
-    <dl class="ai-layer-body"><div><dt class="mono">Risks</dt><dd>Excessive agency: agents with more tools, permissions, or autonomy than the task needs. Poisoned tools.</dd></div><div><dt class="mono">Defenses</dt><dd>Sandboxing, authorization on every tool call, human approval for irreversible actions, audit logs.</dd></div></dl>
+    <dl class="ai-layer-body"><div><dt class="mono">Risks</dt><dd>Excessive agency: agents with more tools, permissions, or autonomy than the task needs. MCP tool poisoning.</dd></div><div><dt class="mono">Defenses</dt><dd>Authorization for every tool call, human approval for irreversible actions, audit logs.</dd></div></dl>
   </li><li class="ai-layer">
     <div class="ai-layer-head">
       <span class="ai-layer-num mono">L4</span>
-      <h3 class="ai-layer-name">Identity &amp; access</h3>
+      <h3 class="ai-layer-name">Identity &amp; Access</h3>
     </div>
     <dl class="ai-layer-body"><div><dt class="mono">Risks</dt><dd>Agents holding broad, long-lived credentials; no way to tell an agent from the person it acts for.</dd></div><div><dt class="mono">Defenses</dt><dd>Workload identity, mTLS, short-lived scoped tokens, visible delegation, fast revocation.</dd></div></dl>
   </li><li class="ai-layer">
@@ -89,7 +89,7 @@
       <span class="ai-layer-num mono">L3</span>
       <h3 class="ai-layer-name">Model</h3>
     </div>
-    <dl class="ai-layer-body"><div><dt class="mono">Risks</dt><dd>Jailbreaks and evasion, extraction of weights or hidden instructions. No hard line between instructions and data.</dd></div><div><dt class="mono">Defenses</dt><dd>Robustness training and filtering help, but every layer above should assume the model can be manipulated.</dd></div></dl>
+    <dl class="ai-layer-body"><div><dt class="mono">Risks</dt><dd>Jailbreaks, extraction of weights or hidden instructions. No hard line between instructions and data.</dd></div><div><dt class="mono">Defenses</dt><dd>Robustness training and filtering help, but every layer above should assume the model can be manipulated.</dd></div></dl>
   </li><li class="ai-layer">
     <div class="ai-layer-head">
       <span class="ai-layer-num mono">L2</span>
@@ -101,7 +101,7 @@
       <span class="ai-layer-num mono">L1</span>
       <h3 class="ai-layer-name">Infrastructure</h3>
     </div>
-    <dl class="ai-layer-body"><div><dt class="mono">Risks</dt><dd>Model files that execute code when loaded, supply chain compromise, weak tenant isolation, cryptography under pressure.</dd></div><div><dt class="mono">Defenses</dt><dd>Safe model formats, signed artifacts, isolation, crypto agility.</dd></div></dl>
+    <dl class="ai-layer-body"><div><dt class="mono">Risks</dt><dd>Model files that execute code when loaded, supply chain compromise, weak tenant isolation.</dd></div><div><dt class="mono">Defenses</dt><dd>Safe model formats, signed artifacts, isolation/sandboxing.</dd></div></dl>
   </li></ol>
       <p class="section-more"><a href="./writing/ai-security-is-a-full-stack-problem/">Read the full essay <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
     </section>
@@ -206,7 +206,7 @@
     <section id="skills" class="home-section" aria-labelledby="skills-h">
       <h2 id="skills-h" class="section-label mono"><span>05</span> Skills</h2>
       <p class="section-intro">From my internships, research, and Berkeley coursework. Not everything I've touched, just what I'd be glad to talk through.</p>
-      <dl class="skills-list"><div class="skills-row"><dt class="skills-cat">Languages</dt><dd><ul class="tags" aria-label="Technologies"><li>Python</li><li>Go</li><li>C/C++</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>Swift</li><li>SQL</li></ul></dd></div><div class="skills-row"><dt class="skills-cat">Tools</dt><dd><div class="skill-groups"><div class="skill-subgroup"><span class="skill-sublabel mono">Cloud</span><ul class="tags" aria-label="Technologies"><li>AWS (EC2, EKS, S3)</li><li>GCP</li></ul></div><div class="skill-subgroup"><span class="skill-sublabel mono">Infra</span><ul class="tags" aria-label="Technologies"><li>Docker</li><li>Kubernetes</li></ul></div><div class="skill-subgroup"><span class="skill-sublabel mono">Backend</span><ul class="tags" aria-label="Technologies"><li>Django</li><li>FastAPI</li><li>Express.js</li></ul></div><div class="skill-subgroup"><span class="skill-sublabel mono">AR/VR</span><ul class="tags" aria-label="Technologies"><li>SwiftUI</li><li>ARKit</li><li>SceneKit</li></ul></div><div class="skill-subgroup"><span class="skill-sublabel mono">Testing</span><ul class="tags" aria-label="Technologies"><li>pytest</li><li>Jest</li></ul></div><div class="skill-subgroup"><span class="skill-sublabel mono">Quantum</span><ul class="tags" aria-label="Technologies"><li>Qiskit</li><li>BQSKit</li></ul></div></div></dd></div><div class="skills-row"><dt class="skills-cat">Agentic</dt><dd><ul class="tags" aria-label="Technologies"><li>LLM APIs</li><li>MCP</li><li>RAG</li><li>LangChain</li><li>Google ADK</li><li>CrewAI</li></ul></dd></div><div class="skills-row"><dt class="skills-cat">Security</dt><dd><ul class="tags" aria-label="Technologies"><li>OAuth 2.0</li><li>OIDC</li><li>SPIFFE</li><li>X.509</li><li>AES</li><li>RSA</li></ul></dd></div><div class="skills-row"><dt class="skills-cat">ML</dt><dd><ul class="tags" aria-label="Technologies"><li>scikit-learn</li><li>NumPy</li><li>pandas</li><li>Matplotlib</li></ul></dd></div><div class="skills-row"><dt class="skills-cat">Networking</dt><dd><ul class="tags" aria-label="Technologies"><li>TCP/IP</li><li>UDP</li><li>TLS/mTLS</li><li>DNS</li><li>HTTP</li><li>BGP</li></ul></dd></div><div class="skills-row"><dt class="skills-cat">Data</dt><dd><ul class="tags" aria-label="Technologies"><li>PostgreSQL</li><li>SQLite</li><li>MongoDB</li><li>CloudKit</li></ul></dd></div><div class="skills-row"><dt class="skills-cat">Systems</dt><dd><ul class="tags" aria-label="Technologies"><li>Linux</li><li>Git</li><li>GDB</li><li>GCC</li><li>RISC-V</li></ul></dd></div></dl>
+      <dl class="skills-list"><div class="skills-row"><dt class="skills-cat">Languages</dt><dd><ul class="tags" aria-label="Technologies"><li>Python</li><li>Go</li><li>C/C++</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>Swift</li><li>SQL</li></ul></dd></div><div class="skills-row"><dt class="skills-cat">Tools</dt><dd><div class="skill-groups"><div class="skill-subgroup"><span class="skill-sublabel mono">Cloud</span><ul class="tags" aria-label="Technologies"><li>AWS (EC2, EKS, S3)</li><li>GCP</li></ul></div><div class="skill-subgroup"><span class="skill-sublabel mono">Infra</span><ul class="tags" aria-label="Technologies"><li>Docker</li><li>Kubernetes</li></ul></div><div class="skill-subgroup"><span class="skill-sublabel mono">Backend</span><ul class="tags" aria-label="Technologies"><li>Django</li><li>FastAPI</li><li>Express.js</li></ul></div><div class="skill-subgroup"><span class="skill-sublabel mono">AR/VR</span><ul class="tags" aria-label="Technologies"><li>SwiftUI</li><li>ARKit</li><li>SceneKit</li></ul></div><div class="skill-subgroup"><span class="skill-sublabel mono">Testing</span><ul class="tags" aria-label="Technologies"><li>pytest</li><li>Jest</li></ul></div><div class="skill-subgroup"><span class="skill-sublabel mono">Quantum</span><ul class="tags" aria-label="Technologies"><li>Qiskit</li><li>BQSKit</li></ul></div></div></dd></div><div class="skills-row"><dt class="skills-cat">Agentic</dt><dd><ul class="tags" aria-label="Technologies"><li>LLM APIs</li><li>MCP</li><li>A2A</li><li>RAG</li><li>LangChain</li><li>Google ADK</li><li>CrewAI</li></ul></dd></div><div class="skills-row"><dt class="skills-cat">Security</dt><dd><ul class="tags" aria-label="Technologies"><li>OAuth 2.0</li><li>OIDC</li><li>SPIFFE</li><li>X.509</li><li>AES</li><li>RSA</li></ul></dd></div><div class="skills-row"><dt class="skills-cat">ML</dt><dd><ul class="tags" aria-label="Technologies"><li>scikit-learn</li><li>NumPy</li><li>pandas</li><li>Matplotlib</li></ul></dd></div><div class="skills-row"><dt class="skills-cat">Networking</dt><dd><ul class="tags" aria-label="Technologies"><li>TCP/IP</li><li>UDP</li><li>TLS/mTLS</li><li>DNS</li><li>HTTP</li><li>BGP</li></ul></dd></div><div class="skills-row"><dt class="skills-cat">Data</dt><dd><ul class="tags" aria-label="Technologies"><li>PostgreSQL</li><li>SQLite</li><li>MongoDB</li><li>CloudKit</li></ul></dd></div><div class="skills-row"><dt class="skills-cat">Systems</dt><dd><ul class="tags" aria-label="Technologies"><li>Linux</li><li>Git</li><li>GDB</li><li>GCC</li><li>RISC-V</li></ul></dd></div></dl>
     </section>
 
     <section id="writing" class="home-section" aria-labelledby="writing-h">
@@ -246,6 +246,6 @@
   </div>
 </dialog>
 <div class="toast" role="status" aria-live="polite" data-toast></div>
-<script src="./assets/js/site.js?v=1797050533446" defer></script>
+<script src="./assets/js/site.js?v=1797051428751" defer></script>
 </body>
 </html>
