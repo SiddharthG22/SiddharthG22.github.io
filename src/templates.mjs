@@ -112,7 +112,7 @@ function palette(ctx) {
     ...ctx.projects.map((p) => item(p.url, p.title, p.org, "Projects")),
     action("copy-email", "Copy email address", site.email),
     action("theme", "Toggle light / dark theme", "Appearance"),
-    `<li role="option" class="palette-item" data-href="${site.resume}" data-group="Actions" data-search="download resume pdf cv"><span class="palette-label">Download résumé</span><span class="palette-hint">PDF</span></li>`,
+    `<li role="option" class="palette-item" data-href="${site.resume}" data-group="Actions" data-search="download resume pdf cv"><span class="palette-label">Download resume</span><span class="palette-hint">PDF</span></li>`,
     `<li role="option" class="palette-item" data-external="${site.github}" data-group="Elsewhere" data-search="github code"><span class="palette-label">GitHub</span><span class="palette-hint">siddharthg22</span></li>`,
     `<li role="option" class="palette-item" data-external="${site.linkedin}" data-group="Elsewhere" data-search="linkedin"><span class="palette-label">LinkedIn</span><span class="palette-hint">siddharth-rg</span></li>`,
   ];
@@ -303,7 +303,7 @@ export function home(ctx) {
     <section id="experience" class="home-section" aria-labelledby="experience-h">
       <h2 id="experience-h" class="section-label mono"><span>03</span> Experience</h2>
       <ol class="xp-list">${site.experience.map((e) => experienceItem(e, ctx)).join("")}</ol>
-      <p class="section-more"><a href="/cv/">Full CV ${icon("arrowRight", "icon icon-sm")}</a><a href="${site.resume}">Résumé PDF ${icon("download", "icon icon-sm")}</a></p>
+      <p class="section-more"><a href="/cv/">Full CV ${icon("arrowRight", "icon icon-sm")}</a><a href="${site.resume}">Resume PDF ${icon("download", "icon icon-sm")}</a></p>
     </section>
 
     <section id="projects" class="home-section" aria-labelledby="projects-h">

@@ -128,7 +128,7 @@ export const site = {
     {
       category: "Tools",
       groups: [
-        { label: "Cloud", items: ["AWS (EC2, EKS, S3)", "GCP"] },
+        { label: "Cloud", items: ["AWS (EC2, ECS, EKS, S3)", "GCP"] },
         { label: "Infra", items: ["Docker", "Kubernetes"] },
         { label: "Backend", items: ["Django", "FastAPI", "Express.js"] },
         { label: "AR/VR", items: ["SwiftUI", "ARKit", "SceneKit"] },

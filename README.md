@@ -24,7 +24,7 @@ To build once without a server: `npm run build` (output goes to `dist/`).
 | Styles (colors are at the top) | `styles/site.css` |
 | Search palette, theme toggle, etc. | `scripts/site.js` |
 | CV page data | `data-resume.json` |
-| Images, résumé PDF, favicon | `public/` |
+| Images, resume PDF, favicon | `public/` |
 
 ### Add a post
 
