@@ -142,28 +142,13 @@
       "name": "Programming Languages",
       "level": "Proficient",
       "icon": "fa-solid fa-hashtag",
-      "keywords": [
-        "Python",
-        "Java",
-        "C/C++",
-        "JavaScript",
-        "Swift",
-        "SQL"
-      ]
+      "keywords": ["Python", "Java", "C/C++", "JavaScript", "Swift", "SQL"]
     },
     {
       "name": "Libraries",
       "level": "Proficient",
       "icon": "fa-solid fa-laptop",
-      "keywords": [
-        "NumPy",
-        "pandas",
-        "TensorFlow",
-        "scikit-learn",
-        "PyTorch",
-        "SciPy",
-        "Matplotlib"
-      ]
+      "keywords": ["NumPy", "pandas", "TensorFlow", "scikit-learn", "PyTorch", "SciPy", "Matplotlib"]
     }
   ],
   "languages": [
