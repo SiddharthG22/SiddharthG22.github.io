@@ -288,7 +288,7 @@ export function home(ctx) {
       </div>
       <a class="now-card" href="/now/">
         <span class="now-card-label mono">Now · ${esc(site.nowUpdated)}</span>
-        <span class="now-card-text">Final year at Berkeley. Building a transport protocol for satellite links, and a multiplayer service at GamesCrafters.</span>
+        <span class="now-card-text">Seeking entry-level, full-time opportunities!</span>
         ${icon("arrowRight", "icon now-card-arrow")}
       </a>
     </section>
@@ -570,7 +570,6 @@ export function rss(ctx) {
 <channel>
   <title>${esc(site.name)}: Writing</title>
   <link>${site.url}/writing/</link>
-  <atom:link href="${site.url}/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Notes on AI security and the systems underneath it.</description>
   <language>en-us</language>
   <lastBuildDate>${ctx.built.toUTCString()}</lastBuildDate>
