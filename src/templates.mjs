@@ -129,7 +129,6 @@ function palette(ctx) {
 function footer(ctx) {
   return `<footer class="site-footer">
   <div class="footer-inner">
-    <p>Designed and built by ${esc(site.short)}. Static HTML and a few hundred lines of JavaScript, no framework. <a href="/colophon/">Colophon</a> · <a href="/rss.xml">RSS</a> · ${ext(site.repo, "Source")}</p>
     <p class="mono muted">Last built ${ctx.built.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/Los_Angeles" })}</p>
   </div>
 </footer>`;
@@ -275,8 +274,7 @@ export function home(ctx) {
       <li><a href="${site.github}" rel="noopener" aria-label="GitHub">${icon("github")}</a></li>
       <li><a href="${site.linkedin}" rel="noopener" aria-label="LinkedIn">${icon("linkedin")}</a></li>
       <li><a href="mailto:${site.email}" aria-label="Email">${icon("mail")}</a></li>
-      <li><a href="${site.resume}" aria-label="Résumé (PDF)">${icon("file")}</a></li>
-      <li><a href="/rss.xml" aria-label="RSS feed">${icon("rss")}</a></li>
+      <li><a href="${site.resume}" aria-label="Resume (PDF)">${icon("file")}</a></li>
     </ul>
   </header>
 
@@ -284,9 +282,9 @@ export function home(ctx) {
     <section id="about" class="home-section" aria-labelledby="about-h">
       <h2 id="about-h" class="section-label mono"><span>01</span> About</h2>
       <div class="prose prose-home">
-        <p>I'm most interested in <strong>AI security</strong>, and in particular the systems that keep AI agents safe to deploy. A model can be talked into almost anything, so what matters is everything around it: whose identity an agent uses, which credentials it holds, what it's allowed to call, and how fast that access can be taken away.</p>
-        <p>I've come at it from several layers of the stack. I've worked on <a href="/projects/bqskit/">a quantum compiler</a> at Lawrence Berkeley National Lab, <a href="/projects/gamescrafters/">game solvers and an AR app</a> with GamesCrafters, <a href="/projects/ada-agent-evaluation/">evaluation tooling for AI agents</a> at ada, <a href="/projects/agent-identity/">identity and access for AI agents</a> at Saviynt, and <a href="/projects/color-naming-pipeline/">a pipeline for comparing color naming across languages</a> in Berkeley's Language and Cognition Lab. My coursework in operating systems, databases, networking, and security fills in the layers between.</p>
-        <p>I study Linguistics alongside CS because I care about how meaning gets encoded, in a language, a protocol, or a model. I also build <a href="/projects/carpe-scientiam/">an iOS app for learning Latin</a>, and I <a href="/writing/">write</a> about what I'm thinking through.</p>
+        <p>Currently, I'm most interested in <strong>AI security</strong> and the systems that make AI agents safe to deploy. An agent can be talked into doing almost anything, so everything around it matters.</p>
+        <p>Throughout my time at Berkeley, I've worked on <a href="/projects/bqskit/">a quantum compiler</a> at Lawrence Berkeley National Lab, <a href="/projects/gamescrafters/">computational game theory</a> with GamesCrafters, <a href="/projects/ada-agent-evaluation/">evals and observability for AI agents</a> at ada, <a href="/projects/agent-identity/">identity and access for AI agents</a> at Saviynt, and <a href="/projects/color-naming-pipeline/">a pipeline for comparing color naming across languages</a> in Berkeley's Language and Cognition Lab. My coursework – spanning systems, security, theory, and ML – serves as the foundation for my pursuits.</p>
+        <p>I study Linguistics alongside CS first and foremost because I am a language geek! But I'm also deeply curious about how meaning gets encoded, in a language, a protocol, or a model. I've been building <a href="/projects/carpe-scientiam/">an iOS app for learning Latin</a> as an avenue for deepening my love for languages. I've also recently started <a href="/writing/">write</a> about what I'm thinking through.</p>
       </div>
       <a class="now-card" href="/now/">
         <span class="now-card-label mono">Now · ${esc(site.nowUpdated)}</span>
@@ -342,8 +340,8 @@ export function home(ctx) {
 
 export function projectsIndex(ctx) {
   const groups = [
-    ["work", "Research & industry", "Internships and research groups."],
-    ["course", "Course projects", "Systems and security work from Berkeley courses. Code isn't public, per course policy."],
+    ["work", "Professional"],
+    ["course", "Academic", "Code isn't public, per school policy."],
     ["personal", "Personal", "Things I build because I want them to exist."],
   ];
   const body = `<main id="main" class="page">
@@ -497,7 +495,7 @@ export function cvPage(ctx) {
   </header>
 
   <section class="cv-section" aria-labelledby="cv-edu"><h2 id="cv-edu" class="section-label mono">Education</h2>
-    <div class="cv-item"><div class="cv-when mono">${ym(edu.endDate)}</div><div><h3>${esc(edu.institution)}</h3><p>${esc(edu.studyType)}</p><p class="muted">Coursework: ${esc(edu.courses.join(", "))}</p></div></div>
+    <div class="cv-item"><div class="cv-when mono">${ym(edu.endDate)}</div><div><h3>${esc(edu.institution)}</h3><p>${esc(edu.studyType)}</p><br><p class="muted">CS Coursework: ${esc(edu.csCourses.join(", "))}</p><br>${edu.lingCourses?.length ? `<p class="muted">Linguistics Coursework: ${esc(edu.lingCourses.join(", "))}</p>` : ""}
   </section>
 
   <section class="cv-section" aria-labelledby="cv-work"><h2 id="cv-work" class="section-label mono">Experience</h2>
@@ -514,11 +512,6 @@ export function cvPage(ctx) {
         (p) => `<div class="cv-item"><div class="cv-when mono">${ym(p.startDate)} – ${ym(p.endDate)}</div><div><h3><a href="${p.url}">${esc(p.name)}</a></h3><p class="muted">${esc(p.summary)}</p>${p.highlights.length ? `<ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}</div></div>`,
       )
       .join("")}
-  </section>
-
-  <section class="cv-section" aria-labelledby="cv-skills"><h2 id="cv-skills" class="section-label mono">Skills</h2>
-    <dl class="cv-skills">${site.skills.map((s) => `<div><dt>${esc(s.category)}</dt><dd>${skillItems(s)}</dd></div>`).join("")}
-    <div><dt>Spoken languages</dt><dd>${esc(r.languages.map((l) => `${l.language} (${l.fluency.toLowerCase()})`).join(", "))}</dd></div></dl>
   </section>
 </main>`;
   return layout(ctx, { title: "CV", url: "/cv/", body, active: "/cv/" });

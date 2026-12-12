@@ -10,9 +10,8 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/siddharth-rg",
   resume: "/files/Siddharth-Ganapathy-Resume.pdf",
   location: "Berkeley, CA",
-  tagline: "CS + Linguistics at UC Berkeley. I work on AI security and the systems underneath it.",
-  description:
-    "Siddharth Ganapathy studies Computer Science and Linguistics at UC Berkeley and works on AI security: identity, access, and evaluation for AI agents, and the systems underneath them.",
+  tagline: "CS + Linguistics at UC Berkeley. Curious about AI security and the systems underneath it.",
+  description: null,
   nowUpdated: "December 2026",
 
   // Home page experience list, newest first. `project` links to the write-up.
@@ -53,7 +52,7 @@ export const site = {
     {
       period: "2023 – now",
       dates: "Sep 2023 – Present",
-      role: "Computational Game Theory Researcher",
+      role: "Research Assistant",
       org: "GamesCrafters, UC Berkeley",
       href: "https://gamescrafters.berkeley.edu/",
       project: "gamescrafters",
@@ -63,8 +62,8 @@ export const site = {
     },
     {
       period: "2025 – now",
-      dates: "2025 – Present",
-      role: "Undergraduate Research Assistant",
+      dates: "Jan 2025 – Present",
+      role: "Research Assistant",
       org: "Language and Cognition Lab, UC Berkeley",
       href: "https://terry-regier.github.io/lclab/research.html",
       project: "color-naming-pipeline",
@@ -89,19 +88,19 @@ export const site = {
       name: "Application",
       risks: "Direct and indirect prompt injection, unsafe handling of model output, system prompt leakage.",
       defenses: "Treat model output as untrusted, red-team continuously, evaluate before every release.",
-      mine: { label: "Worked on at ada", href: "/projects/ada-agent-evaluation/" },
+      mine: null,
     },
     {
       name: "Runtime & agents",
       risks: "Excessive agency: agents with more tools, permissions, or autonomy than the task needs. Poisoned tools.",
       defenses: "Sandboxing, authorization on every tool call, human approval for irreversible actions, audit logs.",
-      mine: { label: "Runtime authorization at Saviynt", href: "/projects/agent-identity/" },
+      mine: null,
     },
     {
       name: "Identity & access",
       risks: "Agents holding broad, long-lived credentials; no way to tell an agent from the person it acts for.",
       defenses: "Workload identity, mTLS, short-lived scoped tokens, visible delegation, fast revocation.",
-      mine: { label: "Worked on at Saviynt", href: "/projects/agent-identity/" },
+      mine: null,
     },
     {
       name: "Model",
@@ -119,28 +118,29 @@ export const site = {
       name: "Infrastructure",
       risks: "Model files that execute code when loaded, supply chain compromise, weak tenant isolation, cryptography under pressure.",
       defenses: "Safe model formats, signed artifacts, isolation, crypto agility.",
-      mine: { label: "Coursework" },
+      mine: null,
     },
   ],
 
   // Skills by category: single names only. A category has either `items`, or `groups` of labeled items.
   skills: [
-    { category: "Languages", items: ["Python", "Go", "C", "C++", "Java", "TypeScript", "JavaScript", "Swift", "SQL"] },
+    { category: "Languages", items: ["Python", "Go", "C/C++", "Java", "TypeScript", "JavaScript", "Swift", "SQL"] },
     {
-      category: "Frameworks",
+      category: "Tools",
       groups: [
         { label: "Cloud", items: ["AWS (EC2, EKS, S3)", "GCP"] },
-        { label: "Containers", items: ["Docker", "Kubernetes"] },
-        { label: "Backend", items: ["Django", "FastAPI", "Node.js", "Express.js"] },
-        { label: "Apple", items: ["SwiftUI", "ARKit", "SceneKit"] },
+        { label: "Infra", items: ["Docker", "Kubernetes"] },
+        { label: "Backend", items: ["Django", "FastAPI", "Express.js"] },
+        { label: "AR/VR", items: ["SwiftUI", "ARKit", "SceneKit"] },
         { label: "Testing", items: ["pytest", "Jest"] },
-        { label: "Quantum", items: ["BQSKit", "Qiskit"] },
+        { label: "Quantum", items: ["Qiskit", "BQSKit"] },
       ],
     },
-    { category: "Networking", items: ["TCP/IP", "UDP", "TLS", "DNS", "HTTP", "BGP", "Ethernet", "ns-3"] },
-    { category: "Security", items: ["SPIFFE/SPIRE", "X.509", "mTLS", "OAuth 2.0", "AES", "RSA", "HMAC", "Argon2"] },
-    { category: "AI/ML", items: ["PyTorch", "scikit-learn", "NumPy", "pandas", "Matplotlib", "BERT", "LangChain/LangSmith"] },
-    { category: "Systems", items: ["Linux", "Git", "GDB", "GCC", "RISC-V"] },
+    { category: "Agentic", items: ["LLM APIs", "MCP", "RAG", "LangChain", "Google ADK", "CrewAI"] },
+    { category: "Security", items: ["OAuth 2.0", "OIDC", "SPIFFE", "X.509", "AES", "RSA"] },
+    { category: "ML", items: ["scikit-learn", "NumPy", "pandas", "Matplotlib"] },
+    { category: "Networking", items: ["TCP/IP", "UDP", "TLS/mTLS", "DNS", "HTTP", "BGP"] },
     { category: "Data", items: ["PostgreSQL", "SQLite", "MongoDB", "CloudKit"] },
+    { category: "Systems", items: ["Linux", "Git", "GDB", "GCC", "RISC-V"] },
   ],
 };

@@ -32,17 +32,24 @@
       "area": "Computer Science & Linguistics",
       "studyType": "B.A. Computer Science, B.A. Linguistics",
       "endDate": "2027-05",
-      "courses": [
+      "csCourses": [
         "Operating Systems",
-        "Database Systems",
-        "Internet Architecture & Protocols",
         "Computer Security",
-        "Computer Architecture",
+        "Internet Architecture & Protocols",
         "Machine Learning",
-        "Natural Language Processing",
+        "NLP",
+        "Database Systems",
+        "Computer Architecture",
         "Advanced Algorithms",
-        "Cryptography",
         "Quantum Computing"
+      ],
+      "lingCourses": [
+        "Computational Linguistics",
+        "Language and Thought",
+        "Semantics",
+        "Syntax",
+        "Phonetics",
+        "Morphology"
       ]
     }
   ],
@@ -56,23 +63,10 @@
       "endDate": "2026-08",
       "summary": "AI agent security and access infrastructure",
       "highlights": [
-        "Designed workload identity and authentication flows for an AI agent security SDK using SPIFFE/SPIRE, X.509/mTLS, and cloud-native identity",
+        "Designed workload identity and authentication flows for an AI Agent Security SDK",
         "Architected secure token lifecycle and certificate rotation workflows, enabling automatic re-authentication while preventing stale credentials and race conditions",
         "Defined service boundaries, authentication, failure handling, and a PRR for runtime authorization integration",
         "Named co-inventor on a filed patent application for technology developed as part of Saviynt's AI security platform"
-      ]
-    },
-    {
-      "name": "Language and Cognition Lab, UC Berkeley",
-      "position": "Undergraduate Research Assistant",
-      "location": "Berkeley, CA",
-      "url": "https://terry-regier.github.io/lclab/research.html",
-      "startDate": "",
-      "endDate": "",
-      "dateLabel": "2025 – Present",
-      "summary": "Computational approaches to language and cognition",
-      "highlights": [
-        "Built a pipeline to compare color-naming data across languages"
       ]
     },
     {
@@ -115,6 +109,19 @@
         "Built GamesmanAR, an iOS client integrating ARKit/SceneKit with solver APIs to overlay real-time win/loss/tie analysis on physical game boards",
         "Developing a real-time multiplayer service with server-side move validation, synchronized game state, turn management, and reconnect handling"
       ]
+    },
+    {
+      "name": "Language and Cognition Lab, UC Berkeley",
+      "position": "Undergraduate Research Assistant",
+      "location": "Berkeley, CA",
+      "url": "https://terry-regier.github.io/lclab/research.html",
+      "startDate": "",
+      "endDate": "",
+      "dateLabel": "2025 – Present",
+      "summary": "Computational approaches to language and cognition",
+      "highlights": [
+        "Built a Python pipeline to compare semantic typology of color-naming data across 40+ languages"
+      ]
     }
   ],
   "projects": [
@@ -149,60 +156,6 @@
       "highlights": []
     }
   ],
-  "skills": [
-    {
-      "name": "Languages",
-      "icon": "fa-solid fa-code",
-      "keywords": [
-        "Python",
-        "Go",
-        "C/C++",
-        "Java",
-        "TypeScript/JavaScript",
-        "Swift",
-        "SQL",
-        "Shell"
-      ]
-    },
-    {
-      "name": "Systems & Networking",
-      "icon": "fa-solid fa-network-wired",
-      "keywords": [
-        "TCP/IP",
-        "UDP",
-        "Congestion Control",
-        "Routing",
-        "RISC-V",
-        "Memory Management"
-      ]
-    },
-    {
-      "name": "Security & Databases",
-      "icon": "fa-solid fa-shield-halved",
-      "keywords": [
-        "Cryptography",
-        "Access Control",
-        "OAuth 2.0",
-        "Concurrency Control",
-        "Query Optimization"
-      ]
-    },
-    {
-      "name": "Tools & Infrastructure",
-      "icon": "fa-solid fa-server",
-      "keywords": [
-        "Linux",
-        "Git",
-        "AWS",
-        "Docker",
-        "Kubernetes",
-        "PostgreSQL",
-        "MongoDB",
-        "ns-3",
-        "GDB"
-      ]
-    }
-  ],
   "languages": [
     {
       "language": "English",
@@ -225,12 +178,14 @@
       "name": "Interests",
       "icon": "fa-solid fa-lightbulb",
       "keywords": [
+        "Artificial intelligence",
         "Systems security",
-        "Identity and access",
         "Distributed systems",
-        "Quantum compilation",
+        "Identity and access management",
+        "Quantum computing",
         "Computational linguistics",
-        "Philosophy of mind"
+        "Philosophy of mind",
+        "Philosophy of meaning"
       ]
     }
   ],
