@@ -283,8 +283,8 @@ export function home(ctx) {
       <h2 id="about-h" class="section-label mono"><span>01</span> About</h2>
       <div class="prose prose-home">
         <p>Currently, I'm most interested in <strong>AI security</strong> and the systems that make AI agents safe to deploy. An agent can be talked into doing almost anything, so everything around it matters.</p>
-        <p>Throughout my time at Berkeley, I've worked on <a href="/projects/bqskit/">a quantum compiler</a> at Lawrence Berkeley National Lab, <a href="/projects/gamescrafters/">computational game theory</a> with GamesCrafters, <a href="/projects/ada-agent-evaluation/">evals and observability for AI agents</a> at ada, <a href="/projects/agent-identity/">identity and access for AI agents</a> at Saviynt, and <a href="/projects/color-naming-pipeline/">a pipeline for comparing color naming across languages</a> in Berkeley's Language and Cognition Lab. My coursework – spanning systems, security, theory, and ML – serves as the foundation for my pursuits.</p>
-        <p>I study Linguistics alongside CS first and foremost because I am a language geek! But I'm also deeply curious about how meaning gets encoded, in a language, a protocol, or a model. I've been building <a href="/projects/carpe-scientiam/">an iOS app for learning Latin</a> as an avenue for deepening my love for languages. I've also recently started <a href="/writing/">write</a> about what I'm thinking through.</p>
+        <p>Throughout my time at Berkeley, I've worked on <a href="/projects/bqskit/">a quantum compiler</a> at Lawrence Berkeley National Lab, <a href="/projects/gamescrafters/">computational game theory</a> with GamesCrafters, <a href="/projects/ada-agent-evaluation/">evals and observability tooling for AI agents</a> at ada CX, <a href="/projects/agent-identity/">identity and access for AI agents</a> at Saviynt, and <a href="/projects/color-naming-pipeline/">a pipeline for comparing color naming across languages</a> in Berkeley's Language and Cognition Lab. My coursework – spanning systems, security, theory, and ML – serves as the foundation for my pursuits.</p>
+        <p>I study Linguistics alongside CS first and foremost because I am a language geek! But I'm also deeply curious about how meaning gets encoded, be it in a language, a protocol, or a model. I've been building <a href="/projects/carpe-scientiam/">an iOS app for learning Latin</a> as an avenue for deepening my love for languages. I've also recently started <a href="/writing/">write</a> about what I'm thinking through.</p>
       </div>
       <a class="now-card" href="/now/">
         <span class="now-card-label mono">Now · ${esc(site.nowUpdated)}</span>
@@ -326,12 +326,12 @@ export function home(ctx) {
 
     <section id="contact" class="home-section" aria-labelledby="contact-h">
       <h2 id="contact-h" class="section-label mono"><span>07</span> Contact</h2>
-      <p class="contact-lede">The best way to reach me is email. I'm always happy to talk about systems, security, quantum compilers, or language.</p>
+      <p class="contact-lede">The best way to reach me is email. Please reach out if we have any interests in common or just want to chat!</p>
       <div class="contact-row">
         <a class="button button-primary" href="mailto:${site.email}">${icon("mail")} ${esc(site.email)}</a>
         <button class="button" type="button" data-copy="${site.email}">${icon("copy")} <span>Copy</span></button>
       </div>
-      <p class="contact-links">${ext(site.github, "GitHub")}${ext(site.linkedin, "LinkedIn")}<a href="${site.resume}">Résumé ${icon("download", "icon icon-sm")}</a></p>
+      <p class="contact-links">${ext(site.github, "GitHub")}${ext(site.linkedin, "LinkedIn")}<a href="${site.resume}">Resume ${icon("download", "icon icon-sm")}</a></p>
     </section>
   </main>
 </div>`;
