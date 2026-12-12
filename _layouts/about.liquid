@@ -53,7 +53,8 @@ layout: default
       <p class="home-section-title">
         <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Recent writing</a>
       </p>
-      {% include latest_posts.liquid %}
+      {% assign recent_posts = site.posts | slice: 0, site.latest_posts.limit %}
+      {% include writing_list.liquid posts=recent_posts %}
     {% endif %}
 
     <!-- Selected papers -->

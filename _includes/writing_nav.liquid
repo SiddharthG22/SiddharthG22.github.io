@@ -1,0 +1,19 @@
+<nav class="writing-nav" aria-label="Filter writing by topic">
+  <a
+    href="{{ '/blog/' | relative_url }}"
+    {% if include.active == blank %}
+      aria-current="page"
+    {% endif %}
+    >All</a
+  >
+  {% for category in site.display_categories %}
+    <a
+      href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}"
+      {% if include.active == category %}
+        aria-current="page"
+      {% endif %}
+    >
+      {{- category | capitalize -}}
+    </a>
+  {% endfor %}
+</nav>
