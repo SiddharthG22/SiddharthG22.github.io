@@ -250,10 +250,10 @@ export function home(ctx) {
   const sections = [
     ["about", "About"],
     ["focus", "AI security"],
+     ["writing", "Writing"],
     ["experience", "Experience"],
-    ["projects", "Projects"],
     ["skills", "Skills"],
-    ["writing", "Writing"],
+    ["projects", "Projects"],
     ["contact", "Contact"],
   ];
   const body = `
@@ -265,7 +265,7 @@ export function home(ctx) {
     </div>
     <h1 class="intro-name">${esc(site.name)}</h1>
     <p class="intro-role">Computer Science + Linguistics at UC Berkeley</p>
-    <p class="intro-tagline">I work on <strong>AI security</strong>: how software that acts on its own should prove who it is, get only the access it needs, and fail safely when the model inside it is fooled.</p>
+    <p class="intro-tagline">Hi, I'm Sid, and welcome to my website!</p>
     <nav class="intro-links" aria-label="Pages">${NAV.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}</nav>
     <nav class="section-nav" aria-label="On this page">
       <ol>${sections.map(([id, label], i) => `<li><a href="#${id}" data-section-link="${id}"><span class="section-nav-num mono">0${i + 1}</span><span class="section-nav-line" aria-hidden="true"></span><span class="section-nav-label">${label}</span></a></li>`).join("")}</ol>
