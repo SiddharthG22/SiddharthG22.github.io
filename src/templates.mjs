@@ -261,7 +261,7 @@ export function home(ctx) {
 <div class="home">
   <header class="intro">
     <div class="intro-top">
-      <img class="avatar" src="/img/sid.jpg" alt="Photo of ${esc(site.name)}" width="72" height="72">
+      <img class="avatar" src="/img/sid.jpg" alt="Photo of ${esc(site.name)}" width="64" height="64">
       <div class="intro-actions">${paletteButton(true)}${themeToggle()}</div>
     </div>
     <h1 class="intro-name">${esc(site.name)}</h1>
