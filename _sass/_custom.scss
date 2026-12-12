@@ -1,0 +1,188 @@
+/*******************************************************************************
+ * Site-specific typography and layout refinements
+ ******************************************************************************/
+
+$font-sans:
+  "Inter",
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  sans-serif;
+$font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+$font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+body {
+  font-family: $font-sans;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar,
+.card-title,
+.post-title,
+.post-meta,
+.post-tags,
+.desc {
+  font-family: $font-sans;
+  letter-spacing: -0.01em;
+}
+
+// Long-form reading text: pages, posts, project write-ups
+.post article,
+.post .post-content,
+.projects > p,
+.about-intro {
+  font-family: $font-serif;
+  font-size: 1.075rem;
+  line-height: 1.7;
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: $font-sans;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  li {
+    margin-bottom: 0.35rem;
+  }
+
+  blockquote {
+    border-left: 3px solid var(--global-theme-color);
+    padding-left: 1rem;
+    color: var(--global-text-color-light);
+    font-style: italic;
+  }
+}
+
+code,
+pre,
+kbd {
+  font-family: $font-mono;
+  font-size: 0.9em;
+}
+
+a {
+  text-underline-offset: 0.18em;
+}
+
+.post article a,
+.about-intro a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--global-theme-color) 45%, transparent);
+
+  &:hover {
+    text-decoration-color: var(--global-hover-color);
+  }
+}
+
+// Header: name in the navbar stays quiet and legible
+.navbar .navbar-brand {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+// About page
+.post-header .post-title {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.post-header .desc {
+  color: var(--global-text-color-light);
+  font-size: 1.05rem;
+}
+
+.home-section-title {
+  font-family: $font-sans;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.focus-list {
+  list-style: none;
+  padding-left: 0;
+
+  li {
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  strong {
+    font-family: $font-sans;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+}
+
+// Cards: flatter, with a quiet border instead of heavy shadows
+.card {
+  border: 1px solid var(--global-divider-color);
+  box-shadow: none;
+  border-radius: 8px;
+}
+
+.card.hoverable:hover {
+  box-shadow: none;
+  border-color: var(--global-theme-color);
+}
+
+.projects .card-text {
+  color: var(--global-text-color-light);
+  font-size: 0.92rem;
+}
+
+// Visible keyboard focus
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+@media (max-width: 576px) {
+  .post article,
+  .post .post-content,
+  .about-intro {
+    font-size: 1.02rem;
+    line-height: 1.65;
+  }
+
+  .profile.float-right {
+    float: none !important;
+    width: 55% !important;
+    margin: 0 auto 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

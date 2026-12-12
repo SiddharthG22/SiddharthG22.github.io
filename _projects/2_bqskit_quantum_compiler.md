@@ -20,7 +20,7 @@ I extended BQSKit's synthesis pipeline to handle larger classes of circuits. The
 
 ### Results
 
-- On a four-qubit example, one configuration reduced the circuit from 107 to 95 CNOTs, about 13%.
+- On a four-qubit example, one configuration reduced the circuit from 107 to 95 CNOTs, matching the best-known count for a generic four-qubit unitary.
 - On the benchmarks I ran, the pass produced about 17% fewer CNOTs than IBM's Qiskit.
 
 These numbers come from specific benchmarks and configurations; they don't mean every circuit improves by the same amount.

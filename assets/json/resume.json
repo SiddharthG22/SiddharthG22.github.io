@@ -1,154 +1,161 @@
 {
   "basics": {
     "name": "Siddharth Ganapathy",
-    "occupation": "Student",
+    "occupation": "B.A. Computer Science & B.A. Linguistics, UC Berkeley",
     "image": "",
     "email": "siddharthg26@berkeley.edu",
-    "phone": "(424) 832-6218",
-    "pronouns": "he/him/his",
-    "summary": "I'm him.",
+    "url": "https://siddharthg22.github.io",
+    "summary": "Systems and security, identity for AI agents, and computational approaches to language.",
     "location": {
-      "address": "",
-      "postalCode": "CA 94720",
       "city": "Berkeley",
-      "countryCode": "US",
-      "region": "California"
+      "region": "California",
+      "countryCode": "US"
     },
     "profiles": [
       {
-        "network": "Twitter",
-        "username": "AlbertEinstein",
-        "url": "https://twitter.com/AlbertEinstein"
+        "network": "GitHub",
+        "username": "siddharthg22",
+        "url": "https://github.com/siddharthg22"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "siddharth-rg",
+        "url": "https://www.linkedin.com/in/siddharth-rg"
       }
     ]
   },
-  "work": [
-    {
-      "name": "Quantum Computing Research Intern",
-      "position": "Lawrence Berkeley National Laboratory",
-      "url": "https://www.lbl.gov/research/quantum/",
-      "startDate": "2024-05",
-      "endDate": "Present",
-      "summary": "Contributing to BQSKit, an open-source compiler framework for Quantum Computers!"
-    }
-  ],
-  "volunteer": [
-    {
-      "organization": "People's Climate March",
-      "location": "Zurich, Switzerland",
-      "position": "Lead Organizer",
-      "url": "https://example.com",
-      "startDate": "2014-04-01",
-      "endDate": "2015-07-01",
-      "summary": "Lead organizer for the New York City branch of the People's Climate March, the largest climate march in history.",
-      "highlights": ["Awarded 'Climate Hero' award by Greenpeace for my efforts organizing the march.", "Men of the year 2014 by Time magazine"]
-    }
-  ],
   "education": [
     {
-      "institution": "Bachelor's Degree",
-      "location": "Berkeley, California",
+      "institution": "University of California, Berkeley",
+      "location": "Berkeley, CA",
       "url": "https://www.berkeley.edu/",
-      "area": "Computer Science and Linguistics",
-      "studyType": "University of California, Berkeley",
+      "area": "Computer Science & Linguistics",
+      "studyType": "B.A. Computer Science, B.A. Linguistics",
       "endDate": "2027-05",
-      "score": "10"
+      "courses": [
+        "Operating Systems",
+        "Database Systems",
+        "Internet Architecture & Protocols",
+        "Computer Security",
+        "Computer Architecture",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Advanced Algorithms",
+        "Cryptography",
+        "Quantum Computing"
+      ]
     }
   ],
-  "awards": [
+  "work": [
     {
-      "title": "Nobel Prize in Physics",
-      "date": "1921-11-01",
-      "awarder": "Royal Swedish Academy of Sciences",
-      "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
-      "summary": "The Nobel Prizes are five separate prizes that, according to Alfred Nobel's will of 1895, are awarded to 'those who, during the preceding year, have conferred the greatest benefit to humankind.'"
+      "name": "Saviynt",
+      "position": "Software Engineer Intern",
+      "location": "Los Angeles, CA",
+      "url": "https://saviynt.com/",
+      "startDate": "2026-05",
+      "endDate": "2026-08",
+      "summary": "AI agent security and access infrastructure",
+      "highlights": [
+        "Designed workload identity and authentication flows for an AI agent security SDK using SPIFFE/SPIRE, X.509/mTLS, and cloud-native identity",
+        "Architected secure token lifecycle and certificate rotation workflows, enabling automatic re-authentication while preventing stale credentials and race conditions",
+        "Defined service boundaries, authentication, failure handling, and a PRR for runtime authorization integration",
+        "Named co-inventor on a filed patent application for technology developed as part of Saviynt's AI security platform"
+      ]
+    },
+    {
+      "name": "ada CX",
+      "position": "Software Engineer Intern",
+      "location": "Toronto, ON",
+      "url": "https://www.ada.cx/",
+      "startDate": "2025-05",
+      "endDate": "2025-08",
+      "summary": "Evaluation and tooling for customer-service AI agents",
+      "highlights": [
+        "Shipped LangSmith dataset-splitting and observability tooling for AI-agent evaluation pipelines",
+        "Built full-stack API support in Python/TypeScript enabling 5+ client launches; developed unit and E2E tests that increased coverage by 30%",
+        "Hardened red-teaming and QA tooling, improving hallucination detection and trace reproducibility; migrated 250+ client configurations in MongoDB"
+      ]
+    },
+    {
+      "name": "Lawrence Berkeley National Laboratory",
+      "position": "Research Intern",
+      "location": "Berkeley, CA",
+      "url": "https://bqskit.lbl.gov/",
+      "startDate": "2024-05",
+      "endDate": "2025-08",
+      "summary": "Quantum circuit synthesis in BQSKit",
+      "highlights": [
+        "Extended BQSKit's open-source quantum circuit synthesis pipeline to support larger circuit classes with improved gate efficiency",
+        "Engineered and parallelized a recursive circuit decomposition algorithm, reducing CNOT count by 13% and producing 17% fewer CNOTs than IBM Qiskit on benchmarked circuits"
+      ]
+    },
+    {
+      "name": "UC Berkeley EECS, GamesCrafters",
+      "position": "Computational Game Theory Researcher",
+      "location": "Berkeley, CA",
+      "url": "https://gamescrafters.berkeley.edu/",
+      "startDate": "2023-09",
+      "endDate": "",
+      "summary": "Strongly solving abstract strategy games and puzzles",
+      "highlights": [
+        "Develop deterministic solvers using exhaustive retrograde analysis and combinatorial hashing to classify complete game state spaces",
+        "Built GamesmanAR, an iOS client integrating ARKit/SceneKit with solver APIs to overlay real-time win/loss/tie analysis on physical game boards",
+        "Developing a real-time multiplayer service with server-side move validation, synchronized game state, turn management, and reconnect handling"
+      ]
     }
   ],
-  "coursework": [
+  "projects": [
     {
-      "name": "INFO 159",
-      "issuer": "Natural Language Processing",
-      "url": "https://classes.berkeley.edu/content/2025-spring-info-159-001-lec-001",
-      "icon": "fa-solid fa-language"
+      "name": "LEO Satellite Transport Protocol",
+      "summary": "Course project, Internet Architecture & Protocols (in progress). Python, ns-3.",
+      "startDate": "2026-10",
+      "endDate": "",
+      "url": "/projects/6_leo_transport_protocol/",
+      "highlights": [
+        "Paced sliding-window transport with selective acknowledgments, adaptive retransmission timers, and RTT-informed congestion control",
+        "Simulation benchmarks for reliability, throughput, deadline compliance, and overhead across randomized satellite handovers"
+      ]
     },
     {
-      "name": "EECS 127",
-      "issuer": "Optimization Models in Engineering",
-      "url": "https://classes.berkeley.edu/content/2024-spring-eecs-126-001-lec-001",
-      "icon": "fa-solid fa-wrench"
+      "name": "Secure File-Sharing System",
+      "summary": "Course project, Computer Security. Go.",
+      "startDate": "2025-03",
+      "endDate": "2025-05",
+      "url": "/projects/5_secure_file_sharing/",
+      "highlights": [
+        "End-to-end encrypted file sharing on an untrusted server using authenticated encryption, HMACs, and Argon2-derived keys",
+        "Revocable sharing via hybrid encryption and key rotation, tested against tampering, corrupted metadata, and concurrent edits"
+      ]
     },
     {
-      "name": "CS 191",
-      "issuer": "Quantum Computing",
-      "url": "https://classes.berkeley.edu/content/2025-spring-compsci-c191-001-lec-001",
-      "icon": "fa-solid fa-atom"
-    },
-    {
-      "name": "CS 189",
-      "issuer": "Machine Learning",
-      "url": "https://classes.berkeley.edu/content/2024-fall-compsci-189-001-lec-001",
-      "icon": "fa-solid fa-brain"
-    },
-    {
-      "name": "CS 172",
-      "issuer": "Computational Complexity",
-      "url": "https://classes.berkeley.edu/content/2024-fall-compsci-172-001-lec-001",
-      "icon": "fa-solid fa-chalkboard"
-    },
-    {
-      "name": "CS 170",
-      "issuer": "Efficient Algorithms",
-      "url": "https://classes.berkeley.edu/content/2024-fall-compsci-170-001-lec-001",
-      "icon": "fa-solid fa-code-fork"
-    },
-    {
-      "name": "CS 164",
-      "issuer": "Programming Languages/Compilers",
-      "url": "https://classes.berkeley.edu/content/2024-fall-compsci-164-001-lec-001",
-      "icon": "fa-solid fa-laptop-code"
-    },
-    {
-      "name": "CS 161",
-      "issuer": "Computer Security",
-      "url": "https://classes.berkeley.edu/content/2024-fall-compsci-161-001-lec-001",
-      "icon": "fa-solid fa-lock"
-    }
-  ],
-  "publications": [
-    {
-      "name": "Zur Elektrody/namik bewegter Körper",
-      "publisher": "Annalen der Physik",
-      "releaseDate": "1905-06-30",
-      "url": "https://en.wikisource.org/wiki/Translation:On_the_Electrodynamics_of_Moving_Bodies",
-      "summary": "It concerned an interpretation of the Michelson–Morley experiment and the properties of light and time. Special relativity incorporates the principle that the speed of light is the same for all inertial observers regardless of the state of motion of the source."
-    },
-    {
-      "name": "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt",
-      "publisher": "Annalen der Physik",
-      "releaseDate": "1905-03-18",
-      "url": "https://de.wikisource.org/wiki/Über_einen_die_Erzeugung_und_Verwandlung_des_Lichtes_betreffenden_heuristischen_Gesichtspunkt",
-      "summary": "In the second paper, he applied the quantum theory to light to explain the photoelectric effect. In particular, he used the idea of light quanta (photons) to explain experimental results, but stressed the importance of the experimental results. The importance of his work on the photoelectric effect earned him the Nobel Prize in Physics in 1921."
-    },
-    {
-      "name": "Die Grundlage der allgemeinen Relativitätstheorie",
-      "publisher": "Annalen der Physik",
-      "releaseDate": "1916-03-20",
-      "url": "https://de.wikisource.org/wiki/Die_Grundlage_der_allgemeinen_Relativitätstheorie",
-      "summary": "The publication of the theory of general relativity made him internationally famous. He was professor of physics at the universities of Zurich (1909–1911) and Prague (1911–1912), before he returned to ETH Zurich (1912–1914)."
+      "name": "Carpe Scientiam",
+      "summary": "iOS app for learning Latin. Swift, SwiftUI, CloudKit.",
+      "startDate": "2023-05",
+      "endDate": "",
+      "url": "/projects/9_carpe_scientiam/",
+      "highlights": []
     }
   ],
   "skills": [
     {
-      "name": "Programming Languages",
-      "level": "Proficient",
-      "icon": "fa-solid fa-hashtag",
-      "keywords": ["Python", "Java", "C/C++", "JavaScript", "Swift", "SQL"]
+      "name": "Languages",
+      "icon": "fa-solid fa-code",
+      "keywords": ["Python", "Go", "C/C++", "Java", "TypeScript/JavaScript", "Swift", "SQL", "Shell"]
     },
     {
-      "name": "Libraries",
-      "level": "Proficient",
-      "icon": "fa-solid fa-laptop",
-      "keywords": ["NumPy", "pandas", "TensorFlow", "scikit-learn", "PyTorch", "SciPy", "Matplotlib"]
+      "name": "Systems & Networking",
+      "icon": "fa-solid fa-network-wired",
+      "keywords": ["TCP/IP", "UDP", "Congestion Control", "Routing", "RISC-V", "Memory Management"]
+    },
+    {
+      "name": "Security & Databases",
+      "icon": "fa-solid fa-shield-halved",
+      "keywords": ["Cryptography", "Access Control", "OAuth 2.0", "Concurrency Control", "Query Optimization"]
+    },
+    {
+      "name": "Tools & Infrastructure",
+      "icon": "fa-solid fa-server",
+      "keywords": ["Linux", "Git", "AWS", "Docker", "Kubernetes", "PostgreSQL", "MongoDB", "ns-3", "GDB"]
     }
   ],
   "languages": [
@@ -170,38 +177,21 @@
   ],
   "interests": [
     {
-      "name": "Physics",
-      "icon": "fa-solid fa-tag",
+      "name": "Interests",
+      "icon": "fa-solid fa-lightbulb",
       "keywords": [
-        "Quantum Mechanics",
-        "Quantum Computing",
-        "Quantum Information",
-        "Quantum Cryptography",
-        "Quantum Communication",
-        "Quantum Teleportation"
+        "Systems security",
+        "Identity and access",
+        "Distributed systems",
+        "Quantum compilation",
+        "Computational linguistics",
+        "Philosophy of mind"
       ]
     }
   ],
-  "references": [
-    {
-      "name": "Professor John Doe",
-      "icon": "fa-solid fa-laptop",
-      "reference": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit. D"
-    },
-    {
-      "name": "Professor John Doe",
-      "icon": "fa-solid fa-thumbtack",
-      "reference": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit. D"
-    }
-  ],
-  "projects": [
-    {
-      "name": "Quantum Computing",
-      "summary": "Quantum computing is the use of quantum-mechanical phenomena such as superposition and entanglement to perform computation. Computers that perform quantum computations are known as quantum computers.",
-      "highlights": ["Quantum Teleportation", "Quantum Cryptography"],
-      "startDate": "2018-01-01",
-      "endDate": "2018-01-01",
-      "url": "https://example.com"
-    }
-  ]
+  "volunteer": [],
+  "awards": [],
+  "publications": [],
+  "references": [],
+  "coursework": []
 }
