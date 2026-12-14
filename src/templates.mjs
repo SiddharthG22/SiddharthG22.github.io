@@ -129,7 +129,7 @@ function palette(ctx) {
 function footer(ctx) {
   return `<footer class="site-footer">
   <div class="footer-inner">
-    <p class="mono muted">Last built ${ctx.built.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/Los_Angeles" })}</p>
+    <p class="mono muted">Last built ${ctx.built.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/Los_Angeles" })} • © 2026 Siddharth Ganapathy</p>
   </div>
 </footer>`;
 }
