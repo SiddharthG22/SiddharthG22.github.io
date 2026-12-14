@@ -284,7 +284,7 @@ export function home(ctx) {
       <div class="prose prose-home">
         <p>Currently, I'm most interested in <strong>AI security</strong> and the systems that make AI agents safe to deploy. An agent can be talked into doing almost anything, so everything around it matters.</p>
         <p>Throughout my time at Berkeley, I've worked on <a href="/projects/bqskit/">a quantum compiler</a> at Lawrence Berkeley National Lab, <a href="/projects/gamescrafters/">computational game theory</a> with GamesCrafters, <a href="/projects/ada-agent-evaluation/">evals and observability tooling for AI agents</a> at ada CX, <a href="/projects/agent-identity/">identity and access for AI agents</a> at Saviynt, and <a href="/projects/color-naming-pipeline/">a pipeline for comparing color naming across languages</a> in Berkeley's Language and Cognition Lab. My coursework – spanning systems, security, theory, and ML – serves as the foundation for my pursuits.</p>
-        <p>I study Linguistics alongside CS first and foremost because I am a language geek! But I'm also deeply curious about how meaning gets encoded, be it in a language, a protocol, or a model. I've been building <a href="/projects/carpe-scientiam/">an iOS app for learning Latin</a> as an avenue for deepening my love for languages. I've also recently started <a href="/writing/">write</a> about what I'm thinking through.</p>
+        <p>I study Linguistics alongside CS first and foremost because I am a language geek! But I'm also deeply curious about how meaning gets encoded, be it in a language, a protocol, or a model. I've been building <a href="/projects/carpe-scientiam/">an iOS app for learning Latin</a> as an avenue for deepening my love for languages. I've also recently started <a href="/writing/">writing</a> about things that catch my eye.</p>
       </div>
       <a class="now-card" href="/now/">
         <span class="now-card-label mono">Now · ${esc(site.nowUpdated)}</span>
@@ -395,7 +395,7 @@ export function writingIndex(ctx) {
   <header class="page-header">
     <p class="eyebrow mono">Writing</p>
     <h1>Notes on AI security and the systems underneath it</h1>
-    <p class="page-lede">Longer pieces on things I've worked on or keep thinking about. Subscribe with <a href="/rss.xml">RSS</a>.</p>
+    <p class="page-lede">Longer pieces on things I've worked on or keep thinking about.</p>
   </header>
   ${topics.length > 1 ? `<div class="filters" role="group" aria-label="Filter by topic" data-filters hidden>
     <button type="button" class="chip" aria-pressed="true" data-filter="all">All <span class="chip-count">${ctx.posts.length}</span></button>
