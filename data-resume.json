@@ -39,17 +39,19 @@
         "Machine Learning",
         "NLP",
         "Database Systems",
-        "Computer Architecture",
         "Advanced Algorithms",
-        "Quantum Computing"
+        "Quantum Computing",
+        "Computer Architecture",
+        "Data Structures"
       ],
       "lingCourses": [
         "Computational Linguistics",
         "Language and Thought",
-        "Semantics",
+        "Formal Semantics",
         "Syntax",
+        "Morphology",
         "Phonetics",
-        "Morphology"
+        "Intro to Linguistic Science"
       ]
     }
   ],
