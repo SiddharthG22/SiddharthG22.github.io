@@ -132,7 +132,7 @@ export const site = {
         { label: "Infra", items: ["Docker", "Kubernetes", "CI/CD"] },
         { label: "Backend", items: ["Django", "FastAPI", "Express.js"] },
         { label: "AR/VR", items: ["SwiftUI", "ARKit", "SceneKit"] },
-        { label: "Testing", items: ["pytest", "Jest"] },
+        { label: "Testing", items: ["pytest", "JUnit", "Jest"] },
         { label: "Quantum", items: ["Qiskit", "BQSKit"] },
       ],
     },
