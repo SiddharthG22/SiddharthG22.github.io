@@ -117,9 +117,8 @@
       "position": "Undergraduate Research Assistant",
       "location": "Berkeley, CA",
       "url": "https://terry-regier.github.io/lclab/research.html",
-      "startDate": "",
+      "startDate": "2025-01",
       "endDate": "",
-      "dateLabel": "2025 – Present",
       "summary": "Computational approaches to language and cognition",
       "highlights": [
         "Built a Python pipeline to compare semantic typology of color-naming data across 40+ languages"

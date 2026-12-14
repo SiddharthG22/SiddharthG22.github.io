@@ -283,7 +283,7 @@ export function home(ctx) {
       <h2 id="about-h" class="section-label mono"><span>01</span> About</h2>
       <div class="prose prose-home">
         <p>Currently, I'm most interested in <strong>AI security</strong> and the systems that make AI agents safe to deploy. An agent can be talked into doing almost anything, so everything around it matters.</p>
-        <p>Throughout my time at Berkeley, I've worked on <a href="/projects/bqskit/">a quantum compiler</a> at Lawrence Berkeley National Lab, <a href="/projects/gamescrafters/">computational game theory</a> with GamesCrafters, <a href="/projects/ada-agent-evaluation/">evals and observability tooling for AI agents</a> at ada CX, <a href="/projects/agent-identity/">identity and access for AI agents</a> at Saviynt, and <a href="/projects/color-naming-pipeline/">a pipeline for comparing color naming across languages</a> in Berkeley's Language and Cognition Lab. My coursework – spanning systems, security, theory, and ML – serves as the foundation for my pursuits.</p>
+        <p>Throughout my time at college, I've worked on <a href="/projects/bqskit/">a quantum compiler</a> at Lawrence Berkeley National Lab, <a href="/projects/gamescrafters/">computational game theory</a> with GamesCrafters, <a href="/projects/ada-agent-evaluation/">evals and observability tooling for AI agents</a> at ada CX, <a href="/projects/agent-identity/">identity and access for AI agents</a> at Saviynt, and <a href="/projects/color-naming-pipeline/">communicative efficiency</a> in Berkeley's Language and Cognition Lab. My coursework – spanning systems, security, theory, and ML – serves as the foundation for my pursuits.</p>
         <p>I study Linguistics alongside CS first and foremost because I am a language geek! But I'm also deeply curious about how meaning gets encoded, be it in a language, a protocol, or a model. I've been building <a href="/projects/carpe-scientiam/">an iOS app for learning Latin</a> as an avenue for deepening my love for languages. I've also recently started <a href="/writing/">writing</a> about things that catch my eye.</p>
       </div>
       <a class="now-card" href="/now/">
@@ -321,7 +321,7 @@ export function home(ctx) {
     <section id="writing" class="home-section" aria-labelledby="writing-h">
       <h2 id="writing-h" class="section-label mono"><span>06</span> Writing</h2>
       <ol class="post-rows">${ctx.posts.slice(0, 5).map((p) => postRow(p)).join("")}</ol>
-      <p class="section-more"><a href="/writing/">All writing ${icon("arrowRight", "icon icon-sm")}</a><a href="/rss.xml">RSS ${icon("rss", "icon icon-sm")}</a></p>
+      <p class="section-more"><a href="/writing/">All writing ${icon("arrowRight", "icon icon-sm")}</a>
     </section>
 
     <section id="contact" class="home-section" aria-labelledby="contact-h">
